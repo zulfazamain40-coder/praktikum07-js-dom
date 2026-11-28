@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Penilaian Mahasiswa</title>
+</head>
+<body>
+  <h2>Form Penilaian Mahasiswa</h2>
+
+  <div>
+    <label for="nama">Nama Mahasiswa:</label><br>
+    <input type="text" id="nama" placeholder="Masukkan nama">
+  </div>
+  <br>
+
+  <div>
+    <label for="nilai">Nilai (0-100):</label><br>
+    <input type="number" id="nilai" placeholder="Masukkan nilai">
+  </div>
+  <br>
+
+  <button id="btnProses">Proses Nilai</button>
+
+  <p id="hasil"></p>
+
+  <script>
+    // Function dengan parameter dan return untuk menentukan kelulusan
+    function cekKelulusan(nilai) {
+      if (nilai >= 60) {
+        return "Lulus";
+      } else {
+        return "Tidak Lulus";
+      }
+    }
+
+    // Function utama untuk membaca input, validasi, dan menampilkan hasil
+    function prosesPenilaian() {
+      const inputNama = document.getElementById("nama").value.trim();
+      const inputNilaiRaw = document.getElementById("nilai").value.trim();
+      const hasil = document.getElementById("hasil");
+
+      // Validasi 1: Nama tidak boleh kosong
+      if (inputNama === "") {
+        hasil.textContent = "Nama wajib diisi";
+        hasil.style.color = "red";
+        return;
+      }
+
+      // Validasi 2: Nilai wajib diisi dan berada pada rentang 0-100
+      const nilai = Number(inputNilaiRaw);
+      if (inputNilaiRaw === "" || isNaN(nilai) || nilai < 0 || nilai > 100) {
+        hasil.textContent = "Nilai harus 0-100";
+        hasil.style.color = "red";
+        return;
+      }
+
+      // Memanggil function cekKelulusan dan menampilkan output via textContent
+      const status = cekKelulusan(nilai);
+      hasil.textContent = inputNama + " " + nilai + " " + status;
+      hasil.style.color = status === "Lulus" ? "green" : "orange";
+    }
+
+    // Menangani event click pada tombol Proses Nilai
+    document.getElementById("btnProses").addEventListener("click", prosesPenilaian);
+  </script>
+</body>
+</html>
